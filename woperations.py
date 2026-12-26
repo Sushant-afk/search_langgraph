@@ -1,8 +1,9 @@
 from dotenv import load_dotenv
 import os
 import requests
-from urllib.parse import quote_plus
 from soperations import download_snapshot, poll_snapshot_status
+from urllib.parse import urlencode
+
 
 load_dotenv()
 
@@ -34,9 +35,11 @@ def serp_search(query, engine:str="google"):
     base_url = f"https://www.{engine}.com/search"
     url = "https://ub.api.brightdata.com/request"
 
+    search_url = f"{base_url}?{urlencode({'q': query})}"
+
     payload = {
         "zone": "agentmaxxing",
-        "url": f"{base_url}?q={query}",
+        "url": search_url,
         "format": "json",
         "data_format": "parsed_light"
     }
